@@ -1,0 +1,8 @@
+title "Legature e articolazioni"
+style {
+  text-font: "Academico"
+}
+@text("Legato") (CDEF G2 A2) | (.d2 .c2 .B2 .A2) |
+@text("Cantabile") (A2 c2 e2 g2) | (f2 d2 B2 G2) |
+@text("Con moto") (^CDE^F (3GAB c2) | d3-d e2 z2 |
+[^C^D^G^c]3- [^C^D^G^c]3 z2 | [CEG]4- [CEG]4 |]

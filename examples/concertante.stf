@@ -1,0 +1,30 @@
+title "Concertante"
+pitch concert
+key G
+score {
+ group Legni {
+  concert Flauto { @p (g2 a2 bgaf | g4 e4) | d2 g2 b2 a2 | g4 d4 | (efga bagf | e4 d4) | g2 f2 e2 d2 | B8 |] }
+  concert Fagotto clef bass { G,,4 D,4 | E,4 C,4 | B,,2 D,2 G,4 | D,8 | C,4 E,4 | B,,4 D,4 | A,,4 D,4 | G,,8 |] }
+ }
+ group Solisti {
+  concert Cello clef bass {
+   @mp G,2 B,2 @clef("tenor") D2 G2 | A2 G2 @clef("treble") c2 e2 |
+   (dcBA G2 B2) | @clef("bass") D,4 G,4 |
+   E,2 G,2 @clef("tenor") C2 E2 | G2 B2 @clef("treble") e2 d2 |
+   B2 G2 @clef("bass") D,2 F,2 | G,8 |]
+  }
+  brace Piano {
+   concert Destra { @p [Bd]2 [ce]2 [df]2 [eg]2 | [ce]4 [GB]4 | [Bd]4 [Ac]4 | [GB]8 |
+    [Ac]2 [Bd]2 [ce]2 [df]2 | [eg]4 [Bd]4 | [Ac]2 [GB]2 [FA]4 | [GBd]8 |] }
+   concert Sinistra clef bass {
+    G,2 D2 G2 D2 | E,2 B,2 @clef("treble") E2 G2 | A4 F4 | @clef("bass") D,4 G,4 |
+    C,2 G,2 C2 E2 | G,2 B,2 D2 G2 | D,4 A,4 | G,8 |]
+   }
+  }
+ }
+ group Archi {
+  concert Violini { B4 d4 | c4 B4 | d2 e2 f2 d2 | B8 | c4 e4 | d4 B4 | c4 A4 | B8 |] }
+  concert Viole clef alto { D4 G4 | E2 G2 E4 | F4 A4 | G8 | E4 G4 | D4 G4 | E4 F4 | G8 |] }
+  concert Bassi clef bass { G,,8 | C,8 | D,8 | G,,8 | C,8 | G,,8 | D,8 | G,,8 |] }
+ }
+}

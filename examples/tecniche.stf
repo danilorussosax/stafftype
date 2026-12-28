@@ -1,0 +1,3 @@
+instrument tenor
+@slap C2 @frullato D2 @subtone G,4 |
+@multiphonic("M12") [CEG]4 z4 |]

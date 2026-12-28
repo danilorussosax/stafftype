@@ -1,0 +1,22 @@
+title "Dialoghi"
+pitch concert
+key F
+tempo 88
+score {
+ soprano {
+ @mp (FGAc d2 c2 | (3BAG A2 G2 F2) | @cresc (A/B/c/d/ e/d/c/B/ A2 G2 | @f c3-c d2 c2) |
+ @dim (dcBA (3GAB c2 | A2 GF E2 D2) | @p (GABc d2 e2 | f4 c2 F2) |]
+ }
+ alto {
+ @p C2 D2 F4 | E2 (FG A2 B2 | c2 A2 G4) | F2 G2 A4 |
+ @mf (FGAB c2 A2 | G2 (3FED E2 C2) | @p F4 E2 G2 | A4 F4 |]
+ }
+ tenor {
+ @p A,4 C2 E2 | D4 C2 B,2 | (C2 DE F2 E2 | D2 C2 B,4) |
+ A,2 C2 D2 E2 | @mp (F2 E2 D2 C2 | B,4 C4) | @p F,8 |]
+ }
+ baritone {
+ @p F,,4 A,,4 | B,,4 C,4 | F,,2 A,,2 C,4 | B,,2 C,2 F,,4 |
+ D,4 C,4 | B,,4 A,,4 | G,,4 C,4 | F,,8 |]
+ }
+}

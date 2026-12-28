@@ -1,0 +1,39 @@
+title "Riflessi"
+pitch concert
+key F
+meter 4/4
+tempo 92
+score {
+ concert Flauto {
+ @text("Dolce") @p (fgab c'2 a2 | gfef d2 c2) |
+ @cresc (defg a2 b2 | @f c'4 a2 f2) |]
+ }
+ concert Oboe {
+ z2 @mp (cd ef g2 | a2 gf e2 d2) |
+ @p (c2 A2 B2 d2 | c4 A4) |]
+ }
+ concert ViolinoI {
+ @pp (Acfa g2 f2 | egfe d2 c2) |
+ @mf (Bcde f2 g2 | a4 g2 f2) |]
+ }
+ concert ViolinoII {
+ @p F2 A2 c2 A2 | G2 B2 d2 B2 |
+ (GA Bc d2 B2 | A4 F4) |]
+ }
+ soprano {
+ @mp (CDEF G2 A2 | B2 A2 GF E2) |
+ @cresc (DEFG A2 B2 | @f c4 A4) |]
+ }
+ alto {
+ @p A,2 C2 F2 C2 | B,2 D2 G2 D2 |
+ @mf D2 F2 B2 F2 | C4 F4 |]
+ }
+ tenor {
+ @pp F,4- F,2 A,2 | G,4 B,4 |
+ @mp B,4 D4 | C4 A,4 |]
+ }
+ baritone {
+ @p F,,4 C,4 | G,,4 D,4 |
+ @cresc B,,4 F,4 | @f F,,8 |]
+ }
+}

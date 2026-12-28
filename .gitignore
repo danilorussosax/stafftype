@@ -1,0 +1,11 @@
+/target/
+.DS_Store
+/.tools/
+
+*.otf
+*.ttf
+*.pdf
+*.zip
+*.app/
+/research/
+/corpus/

@@ -1,0 +1,6 @@
+title "Grappoli"
+@text("Legato") ([CDEFG]3- [GFEDC]3 A2) | ([Bcdef]3- [fedcB]3 g2) |
+[^C^D^F^G^A]2- [^C^D^F^G^A]2 [=C=D=F=G=A]4 |
+[_D_E_G_A_B]3- [_D_E_G_A_B]3 z2 |
+@text("Tenuto") ([CDEFGA]3- [AGFEDC]3 [CEG]2) | ([cdefga]3- [agfedc]3 [ceg]2) |
+[C,D,E,G,A,C]4- [C,D,E,G,A,C]4 | [efgabc']4- [efgabc']4 |]

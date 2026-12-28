@@ -1,0 +1,8 @@
+title "Volute"
+tempo 100
+@text("Scorrevole") @p (^CDE^F (3GAB c2) | (cBAG (3FED ^C2) |
+((3DEF GABc d2) | (d2 (3cBA G^FED) |
+@cresc (G/A/B/c/ d/c/B/A/ (3GAF E2) | (F2 (3GBd e/d/c/B/ A/G/F/E/) |
+@f (.d.c.B.A (3GAB e2) | (f2 (3edc B2 G2) |
+@dim (CDEF (3GAB c2 | d2 (3cBA G^FED |
+E/F/G/A/ B/c/d/e/ (3fed c2 | @p B2 (3AGF E2 D2) |]

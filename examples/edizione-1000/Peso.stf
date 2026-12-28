@@ -1,0 +1,7 @@
+T: Peso e respiro
+M: 4/4
+K: G
+S: weight: light
+S: break-after: "4"
+!p!(GABc d2 B2) | A2 (FG AF D2) | !<!(GABc d2 e2) | !f!d4 z4 |
+!mp!(DEFG A2 F2) | ^G2 (AB c2 A2) | G4-G2 F2 | G8 |]

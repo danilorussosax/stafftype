@@ -1,0 +1,10 @@
+title "Studio di fraseggio"
+instrument alto
+key F
+meter 4/4
+tempo 84
+
+@text("Cantabile") @p @cresc (DEFG A2 G2 | FGAB c2 BA |
+GABc defg | fedc B2 A2- |
+A2 G2 FGAB | @f c2) @dim (dcBA G2 |
+^FGAB =F2 E2 | @p D4) z4 |]

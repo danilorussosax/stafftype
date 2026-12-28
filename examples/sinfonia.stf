@@ -1,0 +1,59 @@
+title "Correnti"
+pitch concert
+key G
+tempo 104
+score {
+ group Legni {
+  concert Flauto {
+   @text("Leggero") @p (gabg fedc | d2 g2 a2 b2) | @cresc (c'bag agfe | @f d4 g4) |
+   @p (b2 ag fedc | d2 ef g2 a2) | @dim (gafd edcB | @pp c4 B4) |]
+  }
+  concert Oboe {
+   z2 @mp (Bc de f2 | g2 d2 e2 f2) | g4- g2 f2 | d4 B4 |
+   (g2 fe d2 c2 | B2 A2 d2 e2) | d2 B2 A2 F2 | G8 |]
+  }
+  concert Fagotto clef bass {
+   @p G,,2 D,2 B,,2 D,2 | G,,4 D,4 | E,,2 B,,2 C,2 G,,2 | D,,4 G,,4 |
+   C,2 D,2 E,2 F,2 | G,4 D,4 | C,2 B,,2 A,,2 D,2 | G,,8 |]
+  }
+ }
+ group Ottoni {
+  concert Corni {
+   @mp (B2 d2 G4 | A2 B2 d4) | e2 d2 c2 B2 | A4 G4 |
+   z4 G2 A2 | B4 A4 | @dim G2 F2 E2 D2 | @p D8 |]
+   &
+   G4 D4 | F4 G4 | G4 E4 | F4 D4 |
+   z4 E4 | D4 F4 | E4 C4 | B,8 |]
+  }
+  concert Tromba {
+   z8 | @mf d2 d2 B4 | e4 c4 | @f d4 B4 |
+   z8 | B2 d2 A4 | c2 B2 A2 F2 | G8 |]
+  }
+  concert Trombone clef tenor {
+   z4 @mp D4 | B,4 A,4 | E4 C4 | D4 G,4 |
+   @p C4 B,4 | G,4 A,4 | E2 D2 C2 A,2 | G,8 |]
+  }
+ }
+ group Archi {
+  concert Violini_I {
+   @p (Bdgd BdgB | Adfd BdgB) | @cresc (cege Bege | @f d2 c2 B4) |
+   @mp (egfe dcBA | BdgB Adfd) | @dim (egdc BcAF | @pp G8) |]
+  }
+  concert Violini_II {
+   @p (GBdB GBdB | FAdA GBdB) | (Gcec Gcec | F2 A2 G4) |
+   (c2 B2 A2 G2 | GBdB FAdA) | G2 F2 E2 D2 | D8 |]
+  }
+  concert Viole clef alto {
+   @p D2 G2 D2 G2 | D2 F2 D2 G2 | C2 E2 C2 E2 | D4 B,4 |
+   E2 D2 C2 B,2 | D2 G2 D2 F2 | C2 B,2 A,2 F,2 | G,8 |]
+  }
+  concert Violoncelli clef bass {
+   @p (G,B,DG D2 B,2 | A,2 D2 B,4) | (C2 G,2 E,2 C,2 | D,4 G,4) |
+   (C2 D2 E2 D2 | B,2 G,2 A,4) | C2 B,2 A,2 D,2 | G,,8 |]
+  }
+  concert Bassi clef bass {
+   @p G,,4 D,4 | D,,4 G,,4 | C,4 E,,4 | D,,4 G,,4 |
+   C,4 E,,4 | G,,4 D,,4 | C,2 B,,2 A,,2 D,,2 | G,,8 |]
+  }
+ }
+}

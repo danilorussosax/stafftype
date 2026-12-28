@@ -1,0 +1,38 @@
+T: Tre studi di lettura
+M: 4/4
+L: 1/8
+K: G
+S: music-font: "Stafftype Print"
+S: page: A5
+S: margin: 12mm
+S: part-size: 7mm
+S: break-after: "4 8 12 16 20"
+S: page-after: "12"
+S: first-page: 3
+S: hide-empty: on
+S: header: "Tre studi di lettura"
+S: footer: "Stafftype"
+V: Flauto
+!p!(GABc d2 B2) | A2 (FG AF D2) | !<!(GABc d2 e2) | !f!d4 z4 |
+z8 | z8 | z8 | z8 |
+!p!(d2 e2 f2 g2) | !>!(a2 g2 f2 e2) | !pp!d4 B4 | A2 G2 z4 ||
+V: Clarinetto clarinet
+z8 | z8 | z8 | z8 |
+!mp!(DEFG A2 F2) | G2 B2 d4 | (cBAG FEDC) | D4 z4 |
+B2 c2 d2 e2 | (fgfe d2 c2) | B4 A4 | G4 z4 ||
+V: Fagotto bass
+!p!G,2 D,2 B,2 D2 | D,2 A,2 C2 D2 | E,4 C4 | D4 z4 |
+G,4 D4 | E,2 G,2 B,2 E2 | C2 E2 G2 C2 | D4 z4 |
+z8 | z8 | z8 | z8 ||
+V: Flauto
+!mp!(d2 B2 G2 A2) | (Bcde d2 c2) | B4 D4 | G4 z4 |
+!p!(ABcd efga) | b2 a2 g2 f2 | !<!(e2 d2 c2 B2) | !f!A4 z4 |
+G2 B2 d2 B2 | (cBAG F2 D2) | A2 c2 B2 A2 | !p!G8 |]
+V: Clarinetto
+z8 | z8 | z8 | z8 |
+z8 | z8 | z8 | z8 |
+!mf!D2 G2 B2 G2 | E4 (A2 B2) | c2 A2 G2 F2 | G8 |]
+V: Fagotto
+!mp!G,4 E,4 | A,4 D4 | E,2 F,2 G,2 D,2 | G,4 z4 |
+C4 A,4 | B,4 D4 | E,4 G,4 | D4 z4 |
+G,4 D4 | A,4 D4 | D,4 D4 | G,8 |]

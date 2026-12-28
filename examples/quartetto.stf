@@ -1,0 +1,13 @@
+title "Studio in Sol minore"
+pitch concert
+key Gm
+meter 4/4
+unit 1/8
+tempo 96
+
+score {
+  soprano  { @mf (GABc d2 c2) | B4 G4 |] }
+  alto     { D2 G2 B2 G2      | G4 D4 |] }
+  tenor    { B,2 D2 G2 D2     | D4 B,4 |] }
+  baritone { G,,4 D,4         | G,,8 |] }
+}

@@ -1,0 +1,10 @@
+title "Studi di notazione  ·  Voce"
+meter 4/4
+style {
+ music-font: "Stafftype Print"
+ break-after: "2"
+}
+@chord("Dm7") @lyric("Nel") D2 @lyric("ven-") F2 @chord("G7") @lyric("to") G2 @lyric("si") B2 |
+@chord("Cmaj7") @lyric("a-") c2 @lyric("pre") B2 @lyric("la") G2 @lyric("lu-") A2 |
+@chord("F") @lyric("ce_") (c2 A2) @chord("C/E") @lyric("nel-") G2 @lyric("la") E2 |
+@chord("Dm") @lyric("se-") F2 @lyric("ra") D4 z2 |]

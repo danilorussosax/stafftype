@@ -1,0 +1,6 @@
+title "Segni e articolazioni"
+style {
+ music-font: "Stafftype Print"
+}
+@downbow (C2 D2 E2 @upbow F2) | @tenuto G2 @marcato A2 @accent B2 @staccatissimo c2 |
+@invertedturn d4 @lowermordent c4 | @grace(^F) G4 @fermata C4 |]

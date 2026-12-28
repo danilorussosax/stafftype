@@ -1,0 +1,11 @@
+style {
+  music-font: "Bravura"
+  text-font: "Libertinus Serif"
+  staff-size: 7mm
+  staff-spacing: 12mm
+  system-spacing: 20mm
+  page: A4
+  margin: 18mm
+}
+
+CDEF GABc | c8 |]

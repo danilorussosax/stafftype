@@ -1,0 +1,10 @@
+[package]
+name = "stafftype"
+version = "1.0.0"
+edition = "2024"
+
+license = "MIT AND OFL-1.1"
+description = "Music engraving in Rust with SVG and PDF output"
+repository = "https://github.com/danilorussosax/stafftype"
+
+[dependencies]

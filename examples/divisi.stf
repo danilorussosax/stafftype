@@ -1,0 +1,25 @@
+title "Voci intrecciate"
+pitch concert
+key F
+score {
+ group Archi {
+  concert Violini {
+   (cdef g2 f2 | edcd e4) | (f2 e2 d2 c2 | B4 A4) |]
+   &
+   A4 G4 | z2 G2 c2 B2 | A2 G2 F4 | A4 F4 |]
+  }
+  concert Viole clef alto {
+   @p (FGAB c2 A2 | G2 F2 E4) | D2 F2 E2 D2 | C4 F4 |]
+   &
+   C4- C4 | B,4 C4 | B,2 A,2 G,4 | A,4 C4 |]
+  }
+  concert Violoncelli clef bass {
+   (A,2 C2 D2 C2 | G,2 A,2 G,4) | F,4 B,4 | G,4 F,4 |]
+   &
+   F,,4 C,4 | E,,4 C,4 | D,,4 G,,4 | C,4 F,,4 |]
+  }
+  concert Bassi clef bass {
+   @p F,,4 C,4 | E,,4 C,4 | D,,4 G,,4 | C,4 F,,4 |]
+  }
+ }
+}

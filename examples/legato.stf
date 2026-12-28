@@ -1,0 +1,11 @@
+title "Legato e staccato"
+composer "Danilo Russo"
+instrument alto
+pitch written
+key G
+meter 4/4
+unit 1/8
+tempo 96
+
+@text("Dolce") @p (GABc d2 c2) | @cresc (BAGF E2 D2) |
+@f .G.A.B.c .d.c.B.A | @dim G4 @p G4 |]

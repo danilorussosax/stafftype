@@ -1,0 +1,5 @@
+title "Figure mobili"
+key D
+@p @trill A2 (5Bcdef e2 | @turn d4 @tremolo [FA]4 |
+@meter("3/4") @key("F") @mordent c2 (7defedcB | B2 @turn A2 G2 |
+@meter("6/8") @key("C") @trill (GAB c2 d) | @tremolo [EG]3 C3 |]

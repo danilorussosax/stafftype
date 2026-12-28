@@ -1,0 +1,8 @@
+title "Studio cantabile"
+instrument alto
+key D
+tempo 76
+
+@text("Con dolcezza, senza interrompere il fiato") @p (A2 Bc d2 f2) |
+@cresc (fedc =cBAG) | @f (.A.B.c.d e2 ^e2) |
+@dim (f2 ed d2 B2) | @p A4- A2 z2 |]

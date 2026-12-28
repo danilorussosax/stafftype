@@ -1,0 +1,30 @@
+title "Tutti"
+pitch concert
+score {
+ group Legni {
+  concert Flauti { g2 a2 b2 a2 | [eg]8 |] }
+  concert Oboi { e4 d4 | [ce]8 |] }
+  concert Clarinetti { c2 B2 A2 B2 | [Gc]8 |] }
+  concert Fagotti clef bass { C4 G,4 | [C,E,]8 |] }
+ }
+ group Ottoni {
+  concert Corni { e4 d4 | e8 |] & E4 D4 | E8 |] & c4 B4 | c8 |] & G4 F4 | G8 |] }
+  concert Trombe { G2 B2 d4 | [ce]8 |] }
+  concert Tromboni clef tenor { E4 D4 | [CEG]8 |] }
+  concert Tuba clef bass { G,,8 | C,8 |] }
+ }
+ group Tastiere {
+  concert Campane { z8 | c8 |] }
+  brace Piano {
+   concert Destra { @mf cdef gabg | [cegc']8 |] }
+   concert Sinistra clef bass { C,2 G,2 @clef("tenor") C2 G2 | @clef("bass") [C,G,CE]8 |] }
+  }
+ }
+ group Archi {
+  concert Violini_I { e2 g2 a2 b2 | [eg]8 |] }
+  concert Violini_II { c4 d4 | [Gc]8 |] }
+  concert Viole clef alto { E4 F4 | E8 |] }
+  concert Violoncelli clef bass { C,2 E,2 G,4 | C,8 |] }
+  concert Bassi clef bass { C,4 G,,4 | C,,8 |] }
+ }
+}

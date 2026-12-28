@@ -1,0 +1,15 @@
+title "Articolazioni e registri"
+pitch concert
+meter 4/4
+tempo 104
+
+score {
+  soprano {
+    @text("Leggero") @mp (3CDE ^F2 @cresc (GABc |
+    @text("Espressivo") @f d2) @dim (3cBA G2 @p F2 |]
+  }
+  concert Accordi {
+    @text("Tenuto") [^C^D^F]2 [=C=D=F]2 [CEG]4 |
+    @text("Grave") C2 D2 E2 F2 |]
+  }
+}
