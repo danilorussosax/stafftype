@@ -108,7 +108,7 @@ La durata è `unit × moltiplicatore × fattore del gruppo irregolare`. Il calco
 | `C4` | 1/2 | Minima |
 | `C8` | 1 | Semibreve |
 
-`z` è una pausa. Un accordo come `[CEG]2` occupa un solo quarto con l'unità iniziale. La durata si scrive dopo la parentesi quadra. Un accordo richiede almeno due note distinte e vieta due versioni dello stesso grado nella stessa ottava.
+`z` è una pausa. `x` occupa la stessa durata senza disegnare nulla, come `@skip z`, e non ammette altre indicazioni. Serve anche per le travature fra righi descritte nella forma breve. Un accordo come `[CEG]2` occupa un solo quarto con l'unità iniziale. La durata si scrive dopo la parentesi quadra. Un accordo richiede almeno due note distinte e vieta due versioni dello stesso grado nella stessa ottava.
 
 Note brevi contigue formano una travatura. Spazio, pausa, stanghetta o figura di durata almeno pari al quarto la interrompono. Articolazioni e parentesi di frase non la interrompono da sole. `CDEF` e `CD EF` durano ugualmente, ma il secondo esempio richiede due travature. Il punto prima della nota indica staccato. Per il valore puntato si usa il moltiplicatore.
 
@@ -126,11 +126,11 @@ Note brevi contigue formano una travatura. Spazio, pausa, stanghetta o figura di
 
 Ogni battuta termina con una stanghetta. `|:` può aprire la prima battuta o contemporaneamente chiudere quella precedente e aprire il ritornello. `:|` chiude già la battuta. I ritornelli devono essere espliciti, bilanciati e senza annidamenti.
 
-Una legatura di espressione racchiude almeno due eventi sonori consecutivi. Può attraversare una stanghetta semplice. La versione 0.1 esclude pause, annidamenti e attraversamenti di ritornelli nella stessa legatura.
+Una legatura di espressione racchiude almeno due eventi sonori consecutivi. Può attraversare una stanghetta semplice. Non può contenere pause, annidarsi in un'altra legatura né attraversare una stanghetta doppia, finale o di ritornello (E207).
 
 Il trattino segue immediatamente la durata e collega al prossimo evento della stessa parte. Le altezze devono coincidere per nome, ottava e alterazione, anche negli accordi. Oltre una stanghetta semplice, la nota di arrivo senza alterazione esplicita eredita quella legata solo per la propria durata. La legatura non modifica l'armatura della nuova battuta. Sono ammesse catene di legature.
 
-I prefissi `(3`, `(5` e `(7` aprono terzine, quintine e settimine. I fattori di durata sono rispettivamente 2/3, 4/5 e 4/7. Si contano anche pause e accordi. Il gruppo termina automaticamente dopo il numero di eventi indicato e deve chiudersi entro la battuta. I gruppi non si possono annidare.
+I prefissi `(3`, `(5` e `(7` aprono terzine, quintine e settimine. I fattori di durata sono rispettivamente 2/3, 4/5 e 4/7. Si contano anche pause e accordi. Il gruppo termina automaticamente dopo il numero di eventi indicato e deve chiudersi entro la battuta (E203). Un gruppo può contenerne un altro, che occupa una sola posizione del gruppo esterno. I fattori si moltiplicano: in `(3C(3D/E/F/G` ogni semicroma interna vale 2/3 × 2/3 di 1/16, cioè 1/36 di semibreve. Sono ammessi fino a otto livelli.
 
 Dalla seconda battuta si possono indicare `@meter("3/4")` e `@key("F")` prima di ogni altro prefisso, una sola volta ciascuno, nella prima voce della prima parte. Valgono per tutte le voci fino al cambio successivo. Lo strumento determina la trasposizione della nuova armatura. Per la prima battuta si usano le dichiarazioni iniziali.
 
@@ -157,10 +157,27 @@ Le direttive precedono l'evento a cui si riferiscono. Più direttive possono con
 | Direttiva | Portata |
 |---|---|
 | `@ppp @pp @p @mp @mf @f @ff @fff` | Dinamica fino al cambio successivo |
+| `@sf`, `@fz` | Sforzato e forzato. Come le altre dinamiche chiudono una forcella aperta |
 | `@cresc`, `@dim` | Forcella fino alla prossima dinamica o a `@end` |
 | `@text("Cantabile")` | Testo ancorato all'evento |
 | `@slap`, `@frullato`, `@subtone` | Tecnica applicata al singolo evento sonoro |
 | `@multiphonic("M12")` | Etichetta di diteggiatura associata a una nota o a un accordo |
+
+Ogni direttiva ha anche una grafia fra punti esclamativi, ispirata ad ABC. Le due grafie si possono mescolare. Lo stesso segno scritto due volte sullo stesso attacco genera un errore anche se cambia la grafia.
+
+| Direttiva estesa | Forma breve | Significato |
+|---|---|---|
+| `@p`, `@sf`, … | `!p!`, `!sf!`, … | Dinamiche |
+| `@cresc`, `@dim`, `@end` | `!<!`, `!>!`, `!end!` | Forcelle |
+| `@finger("1,3,5")` | `!1,3,5!`, `!2-1!` | Diteggiatura, dita da 0 a 5, sostituzione con il trattino |
+| `@pedal`, `@repedal`, `@release` | `!Ped!`, `!Ped*!`, `!*!` | Pedale, cambio e rilascio (E209 se resta aperto) |
+| `@ottava("8va")`, `@loco` | `!8va!`, `!8vb!`, `!15ma!`, `!15mb!`, `!loco!` | Spostamento d'ottava |
+| `@trill`, `@trillstart`, `@trillend` | `!tr!`, `!tr(!`, `!tr)!` | Trillo singolo, inizio e fine della linea |
+| `@tremolo`, `@tremolo("3")` | `!/!`, `!//!`, `!///!` | Tremolo da uno a tre tratti, due se non indicato |
+| `@arpeggio`, `@gliss` | `!arp!`, `!gliss!` | Arpeggio su un accordo, glissando fra due note singole |
+| `@cross`, `@cross("8")` | `!x!`, `!x8!` | Travatura fra i due righi di una graffa, da 2 a 64 attacchi |
+| `@chord("Dm7")` | `"Dm7"` | Sigla dell'accordo |
+| `@lyric("se-")` | riga `w:` | Sillaba del testo cantato |
 
 La chiusura di una forcella coincide con l'attacco dell'evento di arrivo. Una dinamica e l'apertura di una forcella sullo stesso evento si valutano in quest'ordine. Sono errori una seconda apertura con forcella attiva, una chiusura senza apertura e una forcella ancora aperta a fine parte. Le tecniche sono indicazioni grafiche. Il codice di un multifonico identifica una diteggiatura scelta dall'autore e non determina automaticamente le altezze.
 
@@ -251,6 +268,8 @@ Nei profili Print, Screen e Historical le parti estratte su un solo rigo calcola
 
 Con `break-after: "5 11 17 23"` si impongono gli a capo dopo le battute indicate. Usare numeri positivi crescenti, separati da spazi, esclusa l’ultima battuta. Nelle parti polifoniche `@skip z3` riserva la durata di una pausa semplice senza disegnarla. La direttiva richiede una pausa priva di altre indicazioni.
 
+Il formato `page` accetta A3, A4, A5, B4, Letter e Legal. In alternativa `page-width` e `page-height`, da indicare sempre insieme, fissano un formato libero. Con `page-after: "11"` si va a pagina nuova dopo la battuta 11, che deve comparire anche in `break-after`. `header` è il titolo corrente stampato dalla seconda pagina. Nelle parti, se manca, si usa il nome della parte. `footer` aggiunge un testo in calce e `first-page` fissa il numero della prima pagina. `hide-empty: on` nasconde dal secondo sistema i righi senza note, tenendo uniti i due righi di una graffa. `multi-rests` raggruppa le pause consecutive: il valore predefinito è `on` nelle parti e `off` in partitura. `part-size` sostituisce `staff-size` nelle parti estratte.
+
 I profili Print, Screen, Historical e Vintage applicano impostazioni di incisione al repertorio di Bravura. Print e Vintage hanno lo stesso tratto in questa edizione.
 
 Per `music-font` usa `"Bravura"` (predefinito) o il nome Stafftype seguito dal profilo, ad esempio `"Stafftype Print"`.
@@ -261,7 +280,7 @@ Ogni proprietà occupa una riga e compare al massimo una volta. I valori mostrat
 
 Le virgolette delimitano terminali, la virgola concatena, `|` separa alternative, le parentesi tonde raggruppano, le quadre indicano opzionalità e le graffe ripetono zero o più volte. Il punto e virgola termina una produzione EBNF. I simboli tra virgolette sono caratteri del sorgente.
 
-Il lexer applica le convenzioni del `2. `eol` indica la fine di una riga di dichiarazione o proprietà. Altrove gli spazi sono facoltativi tra elementi strutturali ed eventi. Sono vietati all'interno di un'altezza, un accordo, una durata, una direttiva, una frazione, una misura in mm o un evento dalla prima articolazione fino all'eventuale trattino. Si preferisce sempre il simbolo valido più lungo. Le verifiche di stato sono descritte nei ``3–5 e 8.
+Il lexer applica le convenzioni del §2. `eol` indica la fine di una riga di dichiarazione o proprietà. Altrove gli spazi sono facoltativi tra elementi strutturali ed eventi. Sono vietati all'interno di un'altezza, un accordo, una durata, una direttiva, una frazione, una misura in mm o un evento dalla prima articolazione fino all'eventuale trattino. Si preferisce sempre il simbolo valido più lungo. Le verifiche di stato sono descritte nei §§3–5 e 8. La forma breve con i campi in stile ABC si traduce nella forma estesa prima del lexer. La sua sintassi per righe è descritta alla fine del paragrafo.
 
 ### Documento e stile
 
@@ -281,10 +300,16 @@ part       = instrument, [ identifier ], [ "clef", clef ], "{", voices, "}" ;
 voices     = music, [ "&", music, [ "&", music, [ "&", music ] ] ] ;
 style      = "style", "{", eol, { property, eol }, "}" ;
 property   = "part-breaks", ":", ("auto" | "score")
-           | ("music-font" | "text-font" | "engraving" | "break-after"), ":", string
-           | ("staff-size" | "staff-spacing" | "system-spacing" | "margin"),
+           | ("hide-empty" | "multi-rests"), ":", ("on" | "off")
+           | "weight", ":", ("light" | "regular")
+           | "first-page", ":", integer
+           | "engraving", ":", quote, ("Henle" | "Standard"), quote
+           | ("music-font" | "text-font" | "header" | "footer"
+             | "break-after" | "page-after"), ":", string
+           | ("staff-size" | "staff-spacing" | "system-spacing" | "margin"
+             | "part-size" | "part-pitch" | "page-width" | "page-height"),
              ":", length
-           | "page", ":", ("A4" | "A3" | "Letter") ;
+           | "page", ":", ("A3" | "A4" | "A5" | "B4" | "Letter" | "Legal") ;
 length     = (integer | "0"), [ ".", digit, { digit } ], "mm" ;
 ```
 
@@ -296,9 +321,9 @@ measure    = { change }, item, { item }, bar ;
 change     = ("@meter" | "@key"), "(", string, ")" ;
 bar        = "|]" | "||" | "|:" | ":|" | "|" ;
 item       = { prefix }, event, [ ")" ] ;
-prefix     = directive | "(7" | "(5" | "(3" | "(" ;
+prefix     = directive | sign | string | "(7" | "(5" | "(3" | "(" ;
 event      = [ "." ], (note | chord), [ duration ], [ "-" ]
-           | "z", [ duration ] ;
+           | ("z" | "x"), [ duration ] ;
 chord      = "[", note, note, { note }, "]" ;
 note       = [ accidental ], (upper | lower), [ octave ] ;
 accidental = "^^" | "__" | "^" | "_" | "=" ;
@@ -307,15 +332,24 @@ upper      = "A" | "B" | "C" | "D" | "E" | "F" | "G" ;
 lower      = "a" | "b" | "c" | "d" | "e" | "f" | "g" ;
 duration   = integer, [ "/", integer ] | "/", [ integer ] ;
 directive  = "@", (dynamic | "skip" | "cresc" | "dim" | "end"
-           | "trill" | "turn" | "mordent" | "tremolo" | "invertedturn" | "lowermordent"
+           | "trill" | "turn" | "mordent" | "invertedturn" | "lowermordent"
            | "fermata" | "upbow" | "downbow" | "tenuto" | "accent" | "marcato" | "staccatissimo"
            | "grace", "(", note, ")" | "at", "(", string, ",", string, ")"
-           | "slap" | "frullato" | "subtone"
-           | ("text" | "multiphonic" | "clef"), "(", string, ")") ;
+           | "slap" | "frullato" | "subtone" | "arpeggio" | "gliss"
+           | "trillstart" | "trillend" | "pedal" | "repedal" | "release" | "loco"
+           | ("tremolo" | "cross"), [ "(", string, ")" ]
+           | ("text" | "multiphonic" | "clef" | "chord" | "lyric"
+             | "finger" | "ottava"), "(", string, ")") ;
 dynamic    = "sf" | "fz" | "ppp" | "pp" | "p" | "mp" | "mf" | "fff" | "ff" | "f" ;
+sign       = "!", ( dynamic | "<" | ">" | "cresc" | "dim" | "end"
+           | "Ped" | "Ped*" | "*" | "8va" | "8vb" | "15ma" | "15mb" | "loco"
+           | "tr" | "tr(" | "tr)" | "/" | "//" | "///" | "arp" | "gliss"
+           | "x", [ integer ] | finger ), "!" ;
+finger     = fdigit, [ "-", fdigit ], { ",", fdigit, [ "-", fdigit ] } ;
+fdigit     = "0" | "1" | "2" | "3" | "4" | "5" ;
 ```
 
-Dopo una direttiva senza argomenti serve uno spazio se il carattere successivo è una lettera. Si scrive `@p c`, mentre `@p(cdef)` è già delimitato. Per le aperture di frase e gruppo irregolare il parser conserva lo stato tra eventi. Un prefisso ripetuto sullo stesso evento è un errore, come due dinamiche simultanee.
+Una stringa usata come prefisso è la sigla dell'accordo, equivalente a `@chord`. Le forme `sign` corrispondono alle direttive della tabella del §4. Gli argomenti di `@tremolo` vanno da `"1"` a `"3"`, quelli di `@cross` da `"2"` a `"64"`, quelli di `@ottava` sono `"8va"`, `"8vb"`, `"15ma"` e `"15mb"`. `@finger` segue la produzione `finger`. Dopo una direttiva senza argomenti serve uno spazio se il carattere successivo è una lettera. Si scrive `@p c`, mentre `@p(cdef)` è già delimitato. Per le aperture di frase e gruppo irregolare il parser conserva lo stato tra eventi. Un prefisso ripetuto sullo stesso evento è un errore, come due dinamiche simultanee.
 
 ### Elementi lessicali
 
@@ -333,11 +367,34 @@ escape     = ? U+005C seguito da U+0022 oppure U+005C ? ;
 eol        = ? LF dopo eventuali spazi e commento ? ;
 ```
 
+### Forma breve
+
+Si usa quando la prima riga che non è vuota né un commento inizia con uno dei campi seguenti. L'espansione lavora per righe, poi passa il risultato alla grammatica estesa. Le posizioni nei messaggi d'errore restano quelle del file originale.
+
+```ebnf
+compact    = { header }, ( musicline, { musicline }
+                         | staff, { staff | musicline } ) ;
+header     = ("T" | "C"), ":", text, eol
+           | "M", ":", fraction, eol | "L", ":", fraction, eol
+           | "K", ":", key, eol | "Q", ":", integer, eol
+           | "S", ":", property, eol | "P", ":", identifier, eol ;
+staff      = "V", ":", identifier, { option }, eol ;
+option     = clef | instrument | "clef=", clef | "instrument=", instrument ;
+musicline  = line, eol, [ lyrics ] ;
+lyrics     = verse, eol, { verse, eol } ;
+verse      = "w:", syllable, { syllable } ;
+syllable   = "*" | ? testo senza spazi, al più 128 byte, con "-" o "_" finali facoltativi ? ;
+line       = ? riga che non inizia con un campo ? ;
+text       = ? resto della riga ? ;
+```
+
+I campi `header` precedono la musica e ogni `V`. Le righe `line` di uno stesso rigo, unite nell'ordine, formano una produzione `voices`, separatore `&` compreso. Un `V` con un nome già usato riprende il rigo e non può cambiarne le opzioni. Le opzioni `alto` e `tenor` senza `clef=` o `instrument=` generano E110. Senza un'opzione `instrument` il rigo usa `concert`, a meno che il nome stesso sia uno strumento della tabella del §5. Con almeno un `V` la partitura è in suoni reali. `P` richiede esattamente due righi `V` e li riunisce in una graffa. Le righe `w:` seguono la riga di musica a cui si riferiscono. Sono al massimo sedici, una per strofa, e ciascuna deve avere tante sillabe quante sono le note e gli accordi della riga (E111).
+
 ## 8. Validazione e diagnostica
 
 1. **Dichiarazioni.** Ammettere tonalità maggiori e minori con al massimo sette alterazioni in chiave. Il denominatore del metro e dell'unità deve essere una potenza di due. Il numeratore di `unit` deve essere 1. Il tempo deve essere un intero positivo.
 2. **Eventi.** Risolvere le altezze, calcolare la durata razionale di ciascun evento e controllare i prefissi. Controllare il numero di eventi del gruppo irregolare e impedire sovrapposizioni.
-3. **Battute.** Alla stanghetta confrontare la somma delle durate con il metro. Conservare separatamente il metro originale per distinguere, per esempio, 6/8 da 3/4. La versione 0.1 richiede battute complete anche all'inizio e alla fine.
+3. **Battute.** Alla stanghetta confrontare la somma delle durate con il metro. Conservare separatamente il metro originale per distinguere, per esempio, 6/8 da 3/4. Le battute devono essere complete anche all'inizio e alla fine, perché l'anacrusi non è ancora supportata.
 4. **Parti.** Verificare chiusure, legature, forcelle, ritornelli e corrispondenza temporale tra strumenti. Calcolare quindi le altezze trasposte.
 5. **Diagnostica.** Segnalare codice, posizione nel sorgente, parte, numero di battuta e correzione suggerita quando disponibili. Riga, colonna e battuta si contano da 1. Per una battuta incompleta si indica la stanghetta.
 
@@ -345,8 +402,7 @@ Esempio per il sorgente `CDEF GAB |` con i valori iniziali.
 
 ```text
 E201 · riga 1, colonna 10 · parte concert · battuta 1
-Durata trovata 7/8, attesa 4/4. Manca 1/8.
-Aggiungi una croma o una pausa z prima della stanghetta.
+Durata trovata 7/8, attesa 4/4. Aggiungi 1/8 prima della stanghetta.
 ```
 
 ### Casi di prova minimi
@@ -370,8 +426,17 @@ Ogni riga rappresenta un documento indipendente con impostazioni iniziali.
 
 In presenza di errori collegati si segnala prima la causa più vicina all'evento. Per esempio, una terzina incompleta ha precedenza sul conseguente errore di durata della battuta.
 
-## 9. Confini della versione 0.1
+## 9. Confini della versione 1.0
 
-Il primo parser deve poter leggere gli esempi completi, produrre eventi con posizione nel sorgente, istante iniziale e durata esatta, e restituire gli errori della tabella. Deve preservare le indicazioni di travatura anche quando gli spazi vengono eliminati dal flusso dei token.
+Il parser legge gli esempi completi e produce eventi con posizione nel sorgente, istante iniziale e durata esatta. Restituisce gli errori della tabella e conserva le indicazioni di travatura anche quando gli spazi vengono eliminati dal flusso dei token. Le costruzioni sconosciute generano un errore e non vengono ignorate.
 
-Restano da specificare anacrusi, rapporti irregolari arbitrari, finali alternativi, acciaccature, microtoni, testi cantati e diagrammi di diteggiatura. La versione 0.1 segnala le costruzioni sconosciute senza ignorarle.
+Restano fuori dalla grammatica:
+
+- anacrusi e battute incomplete;
+- gruppi irregolari diversi da 3, 5 e 7 e gruppi che oltrepassano la stanghetta;
+- finali alternativi;
+- gruppi di abbellimenti (`@grace` scrive una sola acciaccatura barrata);
+- microtoni e alterazioni oltre il doppio diesis e il doppio bemolle;
+- diagrammi di accordi e tablature;
+- travature fra righi con ritmi misti o con più voci per mano;
+- importazione diretta dei file `.abc`.
