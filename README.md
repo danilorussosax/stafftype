@@ -2,7 +2,7 @@
 
 Music engraving in Rust. Write a score as UTF-8 text, render standalone SVG, and export multi-page PDF scores and individual parts with Typst.
 
-[Italiano](#italiano) · [Grammar](Stafftype-Grammatica.md) · [Examples](examples) · [Font licenses](FONTS.md)
+[Italiano](#italiano) · [English syntax guide](Stafftype-Grammar.md) · [Grammatica italiana](Stafftype-Grammatica.md) · [Examples](examples) · [Font licenses](FONTS.md)
 
 ## Quick start
 
